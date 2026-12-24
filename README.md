@@ -113,7 +113,7 @@ fsd3-mt2/
 
 ### 1. Backend Setup
 
-```bash
+```terminal
 cd backend
 npm install
 ```
@@ -129,7 +129,7 @@ MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/CampusComp
 
 Start the backend server:
 
-```bash
+```terminal
 npm run dev
 # or
 npm start
@@ -139,7 +139,7 @@ The API will run at `http://localhost:5000`.
 
 ### 2. Frontend Setup
 
-```bash
+```terminal
 cd frontend
 npm install
 ```
@@ -152,7 +152,7 @@ VITE_API_BASE_URL=http://localhost:5000/api
 
 Start the frontend development server:
 
-```bash
+```terminal
 npm run dev
 ```
 
@@ -160,19 +160,22 @@ Open the URL printed by Vite (usually `http://localhost:5173`).
 
 ---
 
-## Production Build & Deployment (Render)
+## Production Build & Deployment on Render (Single Link)
 
-- **Backend (Web Service):**
-  - Root Directory: `backend`
-  - Build Command: `npm install`
-  - Start Command: `npm start`
-  - Environment Variable: `MONGODB_URI` (your MongoDB Atlas URI ending with `/CampusComplaintDB`)
-- **Frontend (Static Site):**
-  - Root Directory: `frontend`
-  - Build Command: `npm install && npm run build`
-  - Publish Directory: `dist`
-  - Environment Variable: `VITE_API_BASE_URL` (e.g., `https://<your-backend>.onrender.com/api`)
-  - Redirects/Rewrites Rule: Source `/*`, Destination `/index.html`, Action `Rewrite` (required for `BrowserRouter` deep links like `/complaints/:id`)
+Deploy the entire full-stack app as **one Render Web Service** (Express serves both `/api/*` and the built React app from `frontend/dist`):
+
+1. Push your repo (`fsd3-mt2`) to GitHub.
+2. On Render, click **New → Web Service** and connect `fsd3-mt2`.
+3. Configure:
+   - **Root Directory:** *(leave blank)*
+   - **Runtime:** `Node`
+   - **Build Command:** `npm --prefix backend install && npm --prefix frontend install && npm --prefix frontend run build`
+   - **Start Command:** `npm --prefix backend start`
+4. Add **Environment Variable**:
+   - `MONGODB_URI` = `mongodb+srv://<username>:<password>@<cluster>.mongodb.net/CampusComplaintDB?retryWrites=true&w=majority`
+5. Click **Deploy Web Service**.
+
+After deployment, your single Render URL (e.g., `https://fsd3-mt2.onrender.com`) serves both the React frontend and the `/api` backend.
 
 ---
 
@@ -182,4 +185,3 @@ Open the URL printed by Vite (usually `http://localhost:5173`).
 - **Roll Number:** 2500320100057
 - **Repository:** `fsd3-mt2`
 
-> **Note:** Never commit `.env`, `node_modules/`, or database credentials to GitHub.
