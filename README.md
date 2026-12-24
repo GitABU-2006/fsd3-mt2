@@ -108,8 +108,8 @@ fsd3-mt2/
 
 ### Prerequisites
 
-- Node.js (v18+ recommended)
-- MongoDB running locally on `mongodb://127.0.0.1:27017` (or a MongoDB Atlas connection string)
+- Node.js (v20.19+ or v22+ recommended)
+- A MongoDB Atlas cluster (or local MongoDB running on `mongodb://127.0.0.1:27017`)
 
 ### 1. Backend Setup
 
@@ -122,8 +122,10 @@ Create a `.env` file in `backend/` (based on `backend/.env.example`):
 
 ```env
 PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/CampusComplaintDB
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/CampusComplaintDB?retryWrites=true&w=majority
 ```
+
+*(For local MongoDB, use `MONGODB_URI=mongodb://127.0.0.1:27017/CampusComplaintDB`.)*
 
 Start the backend server:
 
@@ -171,5 +173,13 @@ Open the URL printed by Vite (usually `http://localhost:5173`).
   - Publish Directory: `dist`
   - Environment Variable: `VITE_API_BASE_URL` (e.g., `https://<your-backend>.onrender.com/api`)
   - Redirects/Rewrites Rule: Source `/*`, Destination `/index.html`, Action `Rewrite` (required for `BrowserRouter` deep links like `/complaints/:id`)
+
+---
+
+## Student Details
+
+- **Name:** Abu Bakar
+- **Roll Number:** 2500320100057
+- **Repository:** `fsd3-mt2`
 
 > **Note:** Never commit `.env`, `node_modules/`, or database credentials to GitHub.
