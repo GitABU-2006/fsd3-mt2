@@ -2,6 +2,8 @@
 
 A full-stack web application that enables students to submit campus facility complaints and allows complaints to be viewed, searched, filtered, updated, and deleted. Built with **React.js (Vite)**, **Node.js**, **Express.js**, **MongoDB**, and **Mongoose**.
 
+**Live Deployed Link:** https://campus-complaint-api-ttrf.onrender.com/
+
 ---
 
 ## Project Structure
@@ -175,7 +177,7 @@ Deploy the entire full-stack app as **one Render Web Service** (Express serves b
    - `MONGODB_URI` = `mongodb+srv://<username>:<password>@<cluster>.mongodb.net/CampusComplaintDB?retryWrites=true&w=majority`
 5. Click **Deploy Web Service**.
 
-After deployment, your single Render URL (e.g., `https://fsd3-mt2.onrender.com`) serves both the React frontend and the `/api` backend.
+After deployment, your single Render URL serves both the React frontend and the `/api` backend: https://campus-complaint-api-ttrf.onrender.com/
 
 ---
 
@@ -184,4 +186,5 @@ After deployment, your single Render URL (e.g., `https://fsd3-mt2.onrender.com`)
 - **Name:** Abu Bakar
 - **Roll Number:** 2500320100057
 - **Repository:** `fsd3-mt2`
+- **Deployed Link:** https://campus-complaint-api-ttrf.onrender.com/
 
